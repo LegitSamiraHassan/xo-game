@@ -6,6 +6,12 @@ let boardState = ["", "", "", "", "", "", "", "", ""];
 let currentPlayer = "X";
 let gameActive = true;
 
+const winningConditions = [
+  [0, 1, 2], [3, 4, 5], [6, 7, 8],
+  [0, 3, 6], [1, 4, 7], [2, 5, 8],
+  [0, 4, 8], [2, 4, 6]
+];
+
 function handleCellClick(e) {
   const cell = e.target;
   const index = cell.getAttribute('data-index');
@@ -17,23 +23,5 @@ function handleCellClick(e) {
   boardState[index] = currentPlayer;
   cell.textContent = currentPlayer;
 
-  switchPlayer();
+  checkResult();
 }
-
-function switchPlayer() {
-  currentPlayer = currentPlayer === "X" ? "O" : "X";
-  statusText.textContent = `Player ${currentPlayer}'s Turn`;
-}
-
-function restartGame() {
-  boardState = ["", "", "", "", "", "", "", "", ""];
-  currentPlayer = "X";
-  gameActive = true;
-  statusText.textContent = `Player ${currentPlayer}'s Turn`;
-  cells.forEach(cell => {
-    cell.textContent = "";
-  });
-}
-
-cells.forEach(cell => cell.addEventListener('click', handleCellClick));
-restartBtn.addEventListener('click', restartGame);
