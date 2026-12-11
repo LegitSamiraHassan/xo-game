@@ -1,7 +1,13 @@
 const cells = document.querySelectorAll('.cell');
 const statusText = document.getElementById('status');
 const restartBtn = document.getElementById('restartBtn');
+const resetScoreBtn = document.getElementById('resetScoreBtn');
 
+const scoreXEl = document.getElementById('scoreX');
+const scoreOEl = document.getElementById('scoreO');
+const scoreDrawEl = document.getElementById('scoreDraw');
+
+let scores = { X: 0, O: 0, Draw: 0 };
 let boardState = ["", "", "", "", "", "", "", "", ""];
 let currentPlayer = "X";
 let gameActive = true;
@@ -11,7 +17,6 @@ const winningConditions = [
   [0, 3, 6], [1, 4, 7], [2, 5, 8],
   [0, 4, 8], [2, 4, 6]
 ];
-
 function handleCellClick(e) {
   const cell = e.target;
   const index = cell.getAttribute('data-index');
