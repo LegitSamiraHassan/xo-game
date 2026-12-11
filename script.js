@@ -17,6 +17,7 @@ const winningConditions = [
   [0, 3, 6], [1, 4, 7], [2, 5, 8],
   [0, 4, 8], [2, 4, 6]
 ];
+
 function handleCellClick(e) {
   const cell = e.target;
   const index = cell.getAttribute('data-index');
@@ -27,12 +28,13 @@ function handleCellClick(e) {
 
   boardState[index] = currentPlayer;
   cell.textContent = currentPlayer;
+  cell.classList.add(currentPlayer.toLowerCase());
 
   checkResult();
 }
 
 function checkResult() {
-  let roundWon = false;
+  let winningCombo = null;
 
   for (let i = 0; i < winningConditions.length; i++) {
     const [a, b, c] = winningConditions[i];
@@ -41,13 +43,14 @@ function checkResult() {
       boardState[a] === boardState[b] &&
       boardState[a] === boardState[c]
     ) {
-      roundWon = true;
+      winningCombo = [a, b, c];
       break;
     }
   }
 
-  if (roundWon) {
+  if (winningCombo) {
     statusText.textContent = `Player ${currentPlayer} Wins!`;
+    winningCombo.forEach(index => cells[index].classList.add('win'));
     scores[currentPlayer]++;
     updateScoreboard();
     gameActive = false;
@@ -64,6 +67,7 @@ function checkResult() {
 
   switchPlayer();
 }
+
 function switchPlayer() {
   currentPlayer = currentPlayer === "X" ? "O" : "X";
   statusText.textContent = `Player ${currentPlayer}'s Turn`;
@@ -82,6 +86,7 @@ function restartGame() {
   statusText.textContent = `Player ${currentPlayer}'s Turn`;
   cells.forEach(cell => {
     cell.textContent = "";
+    cell.classList.remove('x', 'o', 'win');
   });
 }
 
