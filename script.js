@@ -25,3 +25,38 @@ function handleCellClick(e) {
 
   checkResult();
 }
+
+function checkResult() {
+  let roundWon = false;
+
+  for (let i = 0; i < winningConditions.length; i++) {
+    const [a, b, c] = winningConditions[i];
+    if (
+      boardState[a] &&
+      boardState[a] === boardState[b] &&
+      boardState[a] === boardState[c]
+    ) {
+      roundWon = true;
+      break;
+    }
+  }
+
+  if (roundWon) {
+    statusText.textContent = `Player ${currentPlayer} Wins!`;
+    gameActive = false;
+    return;
+  }
+
+  if (!boardState.includes("")) {
+    statusText.textContent = "Game Ended in a Draw!";
+    gameActive = false;
+    return;
+  }
+
+  switchPlayer();
+}
+
+function switchPlayer() {
+  currentPlayer = currentPlayer === "X" ? "O" : "X";
+  statusText.textContent = `Player ${currentPlayer}'s Turn`;
+}
