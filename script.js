@@ -19,3 +19,8 @@ function handleCellClick(e) {
 
   switchPlayer();
 }
+
+function switchPlayer() {
+  currentPlayer = currentPlayer === "X" ? "O" : "X";
+  statusText.textContent = `Player ${currentPlayer}'s Turn`;
+}
